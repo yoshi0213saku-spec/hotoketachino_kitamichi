@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>仏さまが来た道 ― 常源寺の仏さまものがたり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe4; --ink:#2b2620; --sub:#6b6258; --gold:#b48a3c;
+  --cover:#232c4a; --band:#1a2138; --cream:#f2e6c4;
+  --mincho:"Shippori Mincho",serif; --gothic:"Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mincho);-webkit-text-size-adjust:100%}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(244,239,228,.94);backdrop-filter:blur(6px);border-bottom:1px solid #e2d9c8;font-family:var(--gothic);font-size:14px}
+.topbar a{text-decoration:none;color:#5a4a36;padding:4px 8px;border-radius:6px}
+.topbar a:active{background:#e8dfcd}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 160px}
+
+/* 表紙 */
+.cover{position:relative;width:min(86vw,360px);aspect-ratio:148/210;margin:8px auto 26px;background:var(--cover);border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 14px 30px rgba(30,24,16,.28),0 2px 6px rgba(30,24,16,.2)}
+.cover img{width:100%;height:100%;display:block;object-fit:cover}
+.cover .art{position:absolute;left:0;top:0;bottom:0;width:90%}
+.cover .art svg{width:100%;height:100%;display:block}
+.cover .band{position:absolute;right:0;top:0;bottom:0;width:10%;background:linear-gradient(90deg,#2c3658 0%,#1d2440 55%,#0f1426 100%)}
+.cover .band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(0,0,0,.55);box-shadow:1px 0 0 rgba(255,255,255,.08)}
+.cover .ttl{position:absolute;right:16%;top:7%;writing-mode:vertical-rl;font-family:var(--mincho);font-weight:800;font-size:clamp(26px,8.4vw,34px);letter-spacing:.32em;color:var(--cream);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.cover .line{position:absolute;right:calc(16% + clamp(40px,12vw,50px));top:9%;height:46%;width:1px;background:rgba(242,230,196,.5)}
+.cover .subt{position:absolute;right:calc(16% + clamp(48px,14vw,58px));top:9%;writing-mode:vertical-rl;font-family:var(--mincho);font-weight:400;font-size:clamp(12px,3.6vw,15px);letter-spacing:.2em;color:rgba(242,230,196,.78)}
+.cover .author{position:absolute;left:8%;bottom:5.5%;font-family:var(--mincho);font-weight:600;font-size:clamp(11px,3.3vw,14px);letter-spacing:.3em;color:var(--cream);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 紹介 */
+.intro{text-align:center}
+.intro h1{font-weight:800;font-size:30px;letter-spacing:.12em;margin:4px 0 6px}
+.intro .meta{font-size:15px;color:var(--sub);margin-bottom:18px}
+.intro .desc{text-align:left;font-size:16px;line-height:2;margin:0 auto 22px;max-width:30em}
+.btn-open{display:inline-block;font-family:var(--gothic);font-weight:700;font-size:16px;color:#fff;background:#3a4468;border:none;border-radius:999px;padding:13px 30px;letter-spacing:.1em;cursor:pointer;box-shadow:0 4px 10px rgba(40,46,80,.25)}
+.btn-open:active{transform:translateY(1px)}
+
+/* 目次 */
+.toc{margin:44px 0 10px;border-top:1px solid #d9cfbc;padding-top:20px}
+.toc h2{font-size:18px;letter-spacing:.2em;margin:0 0 10px;text-align:center}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dashed #d9cfbc}
+.toc button{width:100%;text-align:left;background:none;border:none;font-family:var(--mincho);font-size:16px;color:var(--ink);padding:13px 6px;display:flex;gap:14px;cursor:pointer}
+.toc button .no{color:var(--gold);min-width:4em;font-weight:600}
+.toc button.on{background:#ebe3d2}
+
+/* 本文 */
+.story{padding-top:34px;scroll-margin-top:60px}
+.story h2{font-size:21px;letter-spacing:.12em;margin:0 0 18px;font-weight:800}
+.story h2 small{display:block;font-size:14px;color:var(--gold);letter-spacing:.2em;margin-bottom:4px;font-weight:600}
+.story p{font-size:17px;line-height:2.05;margin:0 0 .9em;padding:2px 6px;border-radius:6px;transition:background-color .8s ease}
+.story p.now{background:rgba(255,246,214,.95);box-shadow:0 0 0 4px rgba(255,246,214,.95)}
+.note{margin-top:40px;font-size:13px;line-height:1.9;color:var(--sub);border-top:1px solid #d9cfbc;padding-top:14px}
+
+/* プレイヤー */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(36,42,70,.97);color:#f2ecdc;font-family:var(--gothic);padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.player .row{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.player .now-title{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mincho)}
+.player button{font-family:var(--gothic);background:none;color:#f2ecdc;border:1px solid rgba(242,236,220,.35);border-radius:999px;min-width:40px;height:36px;font-size:14px;cursor:pointer;padding:0 10px}
+.player button.play{background:#f2e6c4;color:#2a3150;border:none;font-size:16px;min-width:46px;height:40px}
+.player button.on{background:rgba(242,230,196,.22);border-color:#f2e6c4}
+.player .seek{max-width:640px;margin:6px auto 0;display:flex;align-items:center;gap:8px;font-size:11px}
+.player input[type=range]{flex:1;accent-color:#e2c37a}
+.msg{max-width:640px;margin:4px auto 0;font-size:12px;color:#f1d79a;min-height:0}
+@media (min-width:760px){.story p{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="https://yoshi0213saku-spec.github.io/roudoku_riaru_hondana/">‹ 本棚にもどす</a></div>
+
+<div class="wrap">
+  <div class="cover"><img src="images/hotoke_cover.png" alt="仏さまが来た道 ― 常源寺の仏さまものがたり　作 中島義健"></div>
+
+  <section class="intro">
+    <h1>仏さまが来た道</h1>
+    <div class="meta">常源寺の仏さまものがたり　「はじめに」と全五話</div>
+    <p class="desc">南相木の峰雄山常源寺には、五百年のあいだに、さまざまな仏さまと宝物がやってきました。開基の相木市兵衛がお迎えした釈迦三尊、元禄の仏師が彫った小さなお釈迦さま、明治の火事から救われた額、そして昭和の再建で山門に立った仁王さま。彫る人、願う人、運ぶ人、守る人がつないできた道を、五つの話でたどります。</p>
+    <button class="btn-open" id="btnOpen">本をひらいて　読む・聞く</button>
+  </section>
+
+  <nav class="toc" id="toc">
+    <h2>目　次</h2>
+    <ol id="tocList"></ol>
+  </nav>
+
+  <main id="body"></main>
+
+  <p class="note">この朗読帖は、『名刹 常源寺 再建記念発刊』（昭和六十三年）などの資料をもとに、登場する人びとの思いや会話をくわえて創作したものです。弥吉・円太・清吉・勘太・与平・源一・健太などは物語のための人物です。</p>
+</div>
+
+<div class="player" id="player">
+  <div class="row">
+    <button id="bPrev" aria-label="前の話">⏮</button>
+    <button id="bPlay" class="play" aria-label="再生">▶</button>
+    <button id="bNext" aria-label="次の話">⏭</button>
+    <div class="now-title" id="nowTitle">はじめに</div>
+    <button id="bCont" class="on">連続</button>
+    <button id="bTimer">☾ タイマー</button>
+  </div>
+  <div class="seek"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="tDur">0:00</span></div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<audio id="au" preload="metadata"></audio>
+
+<script>
+const STORIES = [{"id": "hajimeni", "label": "はじめに", "title": "", "src": "audio/00_hajimeni.mp3", "paras": ["南相木の谷の奥にある、峰雄山常源寺。その本堂に上がると、正面に、金色の光背を背にしたお釈迦さまが、静かに座っておられます。ご本尊の釈迦牟尼仏です。御丈は四尺七寸。向かって左には知恵の文殊菩薩、右には普賢菩薩。三体そろって、釈迦三尊とよばれています。", "この三尊がまつられたのは、天文十九年、千五百五十年のことです。開基の相木市兵衛と、開山の節香徳忠禅師の手によるものと伝えられています。それから四百七十年あまり、仏さまは同じ場所から谷を見守ってきました。", "けれども、お寺の仏さまや宝物は、はじめから全部そろっていたわけではありません。元禄のころには、名人とよばれた仏師が、小さなお釈迦さまを彫りました。文化のころには、村の人が達磨さまや大きな額を寄進しました。明治の冬の火事では、若者たちがその額を抱えて運び出しました。そして昭和の終わりにお寺が建て直されたとき、山門に二体の仁王さまがやってきました。", "仏さまは、ひとりでにお寺へ来るのではありません。彫る人がいて、願う人がいて、運ぶ人がいて、守る人がいる。そうして、はじめてそこに座られるのです。", "この朗読帖では、五百年のあいだに常源寺へ来た仏さまと宝物を、五つの話でたどります。", "第一話「三尊を迎える日」。お寺のはじまりに、ご本尊をお迎えした日の話です。", "第二話「仏師半右衛門」。元禄の仏師が、小さなお釈迦さまを彫った話です。", "第三話「文化の寄進」。村の人の願いが、額と仏さまになった話です。", "第四話「火の中の額」。明治の冬、火の中から額を救い出した若者たちの話です。", "第五話「仁王さまが山門に立つ日」。昭和の再建で、仏さまたちがよみがえった話です。", "なお、この物語は、常源寺の再建記念誌などの資料をもとに、人びとの思いや会話をくわえて創作したものです。", "それでは、仏さまが来た道を、いっしょにたどってまいりましょう。"]}, {"id": "ep1", "label": "第一話", "title": "三尊を迎える日", "src": "audio/01_sanzon.mp3", "paras": ["天文十九年の秋。南相木の谷の道を、白い布に包まれた大きな荷が、ゆっくりと上ってきました。担いでいるのは村の男たちです。先頭には、墨染めの衣を着た節香徳忠禅師が歩いていました。", "道ばたでは、子どもたちが息をのんで見ていました。十歳の弥吉も、その中にいました。", "「おっ母、あれは何だ」", "「仏さまだよ。新しいお寺にお迎えするんだ」", "山の中腹には、木の香りのする本堂が建ったばかりでした。門の前で待っていたのは、この谷の主、相木市兵衛です。いくさに出れば、軍配を手に兵を率いる武将です。けれどもこの日の市兵衛は刀を外し、静かな顔で立っていました。", "荷が本堂に運び込まれ、布が一枚ずつほどかれていきます。最初に現れたのは、金色にかがやくお釈迦さまでした。見上げるほどの大きさです。つづいて文殊菩薩と普賢菩薩が、お釈迦さまの左右に据えられました。", "弥吉は戸口から、そっとのぞきこみました。ろうそくの火がゆれるたびに、仏さまの顔は、ほほえんでいるようにも、悲しんでいるようにも見えました。", "市兵衛は三尊の前で、深く頭を下げました。", "「禅師さま。この谷は、いくさのたびに若い者を失ってまいりました。帰らなかった者たちの魂が迷わぬように。残された者が心を休められるように。そう願って、この寺を建てました」", "徳忠禅師は、うなずいて答えました。", "「仏は、城を守るものではありませぬ。人の心を守るものです。この三尊は、殿がおられなくなったあとも、谷の者を見守りつづけましょう」", "市兵衛はしばらく黙っていましたが、やがて小さく笑いました。", "「わしがいなくなったあとも、か。それなら、なおのことありがたい」", "読経の声が、低く谷に流れはじめました。外で待つ村人たちも手を合わせました。弥吉も見よう見まねで、小さな手を合わせました。", "その日から、お釈迦さまは本堂の正面に座りつづけています。いくさの世が終わり、村の暮らしが移り変わっても、同じ場所から谷を見守っておられるのです。"]}, {"id": "ep2", "label": "第二話", "title": "仏師半右衛門", "src": "audio/02_hanemon.mp3", "paras": ["元禄のころ。常源寺の庫裏の裏手にある小屋から、毎日、木を削る音が聞こえていました。", "小屋にいたのは、仏師の半右衛門です。腕の確かな名人と評判で、のちの代の相木市兵衛に招かれて、この谷へやってきました。頼まれたのは、阿弥陀如来をはじめとする五体の仏さまでした。", "ある日、寺の小僧の円太が、そっと小屋をのぞきました。木くずの中で、半右衛門が小さな木を手にしています。手のひらに乗るほどの大きさでした。", "「半右衛門さま、それも仏さまですか。ずいぶん小さいですね」", "半右衛門は、鑿を止めずに答えました。", "「これは、お釈迦さまになる。御丈は七寸だ」", "「大きな仏さまのほうが、ありがたいのではありませんか」", "半右衛門は、ふっと笑いました。", "「本堂の大きな仏さまは、みなを見守ってくださる。だが、人には、ひとりで手を合わせたい夜もある。亡くした者を思い出す夜だ。そういうときに寄りそう仏さまは、小さいほうがいい」", "半右衛門は、何日もかけて、細かな衣のひだを彫りました。台座には、花や雲の模様を一つずつ刻みました。最後に金箔を置き、塗りを重ねると、小さなお釈迦さまは、ろうそくの光の中で、やわらかくかがやきました。", "できあがった日、市兵衛が小屋を訪れました。お釈迦さまを両手で受け取ると、しばらく黙って見つめていました。", "「これほど小さいのに、手を抜いたところが一つもない」", "「小さいからこそ、ごまかしがききません」", "半右衛門は、そう言って頭を下げました。", "五体の仏さまを納めると、半右衛門は谷を去っていきました。どこへ帰ったのか、その後どうしたのかは、だれも知りません。", "いま、常源寺の位牌堂の正面には、七寸のお釈迦さまが座っておられます。台座の彫りも金箔も、たいへんていねいな作りです。このお釈迦さまは、半右衛門が彫った五体のうちの一体ではないかと伝えられています。亡き人を思って手を合わせる人に、今日も静かに寄りそっておられるのです。"]}, {"id": "ep3", "label": "第三話", "title": "文化の寄進", "src": "audio/03_bunka.mp3", "paras": ["文化七年の春。常源寺の本堂の前に、村の人びとが集まっていました。", "運ばれてきたのは、欅の大きな板です。板の上には、力強い筆の文字で、「萬徳圓満寶殿」と書かれていました。書いたのは相木常徳です。その文字を、高見澤賢蔵という職人が、何か月もかけて板に彫りこみました。仕上げをしたのは中島茂兵衛です。金粉と漆を重ねて塗り、文字を浮かび上がらせました。", "額が本堂の正面に掲げられると、人びとのあいだから、ため息がもれました。", "その中に、中島庄左衛門という男がいました。働き者で、畑と山仕事で暮らしを立ててきた人です。庄左衛門は、額を見上げたまま、しばらく動きませんでした。", "「よろずの徳が、まどかに満ちる、宝の御殿か」", "となりにいた和尚さまが、うなずきました。", "「仏さまのおられる、このお堂のことです。けれど庄左衛門さん、徳というものは、お堂の中だけにあるのではありません。毎日の暮らしの中で、人が積んでいくものです」", "その言葉が、庄左衛門の胸に残りました。", "それから六年がたった、文化十三年。庄左衛門は、寺に二体の仏さまを寄進しました。", "一体は、達磨さまです。遠いインドから中国へ渡り、壁に向かって九年座りつづけたと伝わる、禅のおおもとのお方です。もう一体は、大権現修理菩薩です。片手を額にかざし、遠くを見わたすお姿で、お寺を守る仏さまとされています。", "二体は、須弥壇の左右に造られた壇の上に、向かい合うようにまつられました。", "「わしには、立派な字は書けん。彫り物もできん。だが、この谷で働いて得たものを、少しずつためることはできた」", "庄左衛門はそう言って、仏さまに手を合わせました。", "いまも本堂に入ると、正面の高いところに、あの額が見えます。そして須弥壇の左右では、達磨さまと修理菩薩が、二百年あまりのあいだ、変わらずにお寺を守っておられるのです。"]}, {"id": "ep4", "label": "第四話", "title": "火の中の額", "src": "audio/04_hinonaka.mp3", "paras": ["明治三十七年、一月二十日。谷は雪に包まれ、凍えるような寒さでした。", "その夜、清吉は、表のさわがしい声で目を覚ましました。", "「火事だ。寺のほうだ」", "戸を開けると、山の中腹の空が、赤く染まっていました。清吉は草鞋をつっかけ、雪の道を駆け出しました。途中で、幼なじみの勘太も追いついてきました。", "寺に着くと、煙が渦を巻き、火の粉が闇に舞い上がっていました。和尚さまが、境内で声をからしています。", "「仏さまを。経本を。運べるものを、外へ」", "近所の若者たちが、次々に煙の中へ飛びこんでいきました。清吉は、本堂の正面を見上げました。そこには、欅の大きな額がかかっています。「萬徳圓満寶殿」。九十年あまり前、村の人たちが、願いをこめて掲げた額です。", "「勘太、あれを下ろすぞ」", "「あんな重いもん、二人じゃ無理だ」", "「三人なら、どうだ」", "声をかけてきたのは、となりの家の与平でした。三人は踏み台を寄せ、熱い煙にむせながら、額を留めている金具を外しました。ずしりとした重さが、腕にかかります。", "「落とすな。ゆっくりだ」", "三人は額を抱えて、雪の上へ転がり出ました。そのとき、額の縁が石段にぶつかり、鈍い音がしました。", "「しまった、縁が」", "与平が青い顔をすると、和尚さまが駆け寄ってきて、三人の肩に手を置きました。", "「縁は、また直せばよい。字が残った。それで十分だ」", "雪の上に置かれた額の金の文字に、炎の明かりがゆらめいていました。若者たちは、肩で息をしながら、それをじっと見つめていました。", "それから八十年あまりのち。昭和の再建のときに、額は中島孝志さんの手で修理され、塗装師の酒井敏政さんの手で、もう一度美しく仕上げられました。", "いま、本堂に入ると、正面の紅梁の上に、あの額が掲げられています。いちばん目につく、その場所から、額は今日も、雪の夜に走った若者たちの心を伝えているのです。"]}, {"id": "ep5", "label": "第五話", "title": "仁王さまが山門に立つ日", "src": "audio/05_niou.mp3", "paras": ["昭和六十二年の秋。常源寺の山門の前に、村の人たちが大勢集まっていました。", "その中に、杖をついた源一じいさんの姿がありました。八十歳をこえた源一じいさんは、新しく建て直された本堂や庫裏を、まぶしそうに見上げていました。", "「じいちゃん、今日は何が来るの」", "孫の健太が、袖を引きました。", "「仁王さまだよ。お寺の門を守ってくださる、力の強い仏さまだ」", "源一じいさんは、子どものころのことを思い出していました。戦争が激しくなった昭和十八年か十九年のころ、お寺の吊り鐘は、金物を国に差し出すために、山を下りていったと言われています。市兵衛さまの鐙も、そのとき一緒に出されたのではないかと伝わっています。", "「あのころは、寺から、だんだんものが減っていくばかりだった」", "けれども、この二年のあいだに、お寺は少しずつ姿を取りもどしていました。", "前の年の昭和六十一年には、川上村大深山の藤原柳三さんと藤原忠彦さんが、四百年あまり本堂に座ってきた釈迦三尊を修理しました。金箔も塗りもはげ落ちていたお釈迦さまが、ふたたび光をまといました。光背は、先代の俊光和尚の代に、新しく作り直されていました。", "そのとき、トラックがゆっくりと坂を上ってきました。荷台には、布をかけられた二体の大きな像が乗っています。", "布が取られると、人びとから声が上がりました。", "向かって左には、口を固く閉じた密迹金剛。右には、口を大きく開いた那羅延金剛。二体の仁王さまは、筋肉をみなぎらせ、山門の左右に据えられました。", "「こわい顔だね」", "健太が、じいさんの後ろに隠れました。", "「こわいのは、悪いものに対してだけだ。仁王さまは、人の心の迷いを打ち砕いてくださる。だから、お寺に入る人は、この門をくぐって、心をきれいにするんだよ」", "源一じいさんは、仁王さまに深く頭を下げました。", "「なくしたものもあった。けれど、こうして新しく来てくださる仏さまもある。お寺というのは、そうやって、つながっていくもんだなあ」", "五百年前、谷の人びとは三尊をお迎えしました。元禄の仏師は小さなお釈迦さまを彫り、文化の人びとは額と仏さまを寄進しました。明治の若者たちは、火の中から額を救いました。そして昭和の人びとは、仁王さまを迎えました。", "仏さまが来た道は、いつも、人の手がつないできた道でした。その道は、今も、山門の向こうへと続いているのです。"]}];
+const $ = s => document.querySelector(s);
+const au = $('#au'), body = $('#body'), tocList = $('#tocList');
+let cur = 0, contOn = true, holdUntil = 0, sliding = false;
+let paraEls = [], paraCum = [], timerEnd = 0, timerMin = 0, timerId = null;
+
+// 本文と目次をつくる
+STORIES.forEach((s, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'story'; sec.id = 'st-' + i;
+  const h = document.createElement('h2');
+  h.innerHTML = s.title ? '<small>' + s.label + '</small>' + s.title : s.label;
+  sec.appendChild(h);
+  s.paras.forEach(t => { const p = document.createElement('p'); p.textContent = t; sec.appendChild(p); });
+  body.appendChild(sec);
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.innerHTML = '<span class="no">' + s.label + '</span><span>' + (s.title || '題名と五つの話の紹介') + '</span>';
+  b.onclick = () => { load(i, true); jumpTo(i); };
+  li.appendChild(b); tocList.appendChild(li);
+});
+
+function fmt(t){ if(!isFinite(t)) return '0:00'; t=Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+function title(i){ const s=STORIES[i]; return s.title ? s.label+'　'+s.title : s.label; }
+
+function prepParas(i){
+  paraEls = [...document.querySelectorAll('#st-'+i+' p')];
+  let sum = 0; paraCum = [0];
+  paraEls.forEach(p => { sum += p.textContent.length + 6; paraCum.push(sum); });
+}
+function markToc(){ [...tocList.querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('on',k===cur)); }
+
+function load(i, play){
+  cur = i; lastIdx = -1; prepParas(i); markToc();
+  document.querySelectorAll('.story p.now').forEach(p=>p.classList.remove('now'));
+  $('#nowTitle').textContent = title(i); $('#msg').textContent = '';
+  au.src = STORIES[i].src; au.currentTime = 0;
+  if (play) au.play().catch(()=>{});
+}
+function jumpTo(i){
+  holdUntil = 0;
+  const el = document.getElementById('st-'+i);
+  window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 60, behavior:'smooth'});
+  holdUntil = Date.now() + 1200;
+}
+
+$('#btnOpen').onclick = () => { $('#toc').scrollIntoView({behavior:'smooth'}); };
+$('#bPlay').onclick = () => { if(!au.src) load(cur,false); au.paused ? au.play().catch(()=>{}) : au.pause(); };
+$('#bPrev').onclick = () => { if (au.currentTime > 3) { au.currentTime = 0; } else if (cur>0) { load(cur-1,true); jumpTo(cur); } };
+$('#bNext').onclick = () => { if (cur < STORIES.length-1) { load(cur+1,true); jumpTo(cur); } };
+$('#bCont').onclick = e => { contOn = !contOn; e.currentTarget.classList.toggle('on', contOn); };
+
+au.addEventListener('play', ()=>{ $('#bPlay').textContent='❚❚'; });
+au.addEventListener('pause',()=>{ $('#bPlay').textContent='▶'; });
+au.addEventListener('loadedmetadata',()=>{ $('#tDur').textContent = fmt(au.duration); });
+au.addEventListener('timeupdate',()=>{
+  $('#tCur').textContent = fmt(au.currentTime);
+  if(!sliding && au.duration) $('#seek').value = au.currentTime/au.duration*1000;
+});
+au.addEventListener('ended',()=>{
+  if (contOn && cur < STORIES.length-1) { load(cur+1,true); jumpTo(cur); }
+});
+au.addEventListener('error',()=>{ $('#msg').textContent = '音声ファイルが見つかりません（'+STORIES[cur].src+'）'; });
+
+const seek = $('#seek');
+seek.addEventListener('input',()=>{ sliding=true; if(au.duration) $('#tCur').textContent = fmt(seek.value/1000*au.duration); });
+seek.addEventListener('change',()=>{ if(au.duration) au.currentTime = seek.value/1000*au.duration; sliding=false; });
+
+// 指で動かしたら5秒止める
+['touchstart','wheel','mousedown','keydown'].forEach(ev =>
+  window.addEventListener(ev, e => { if(!e.target.closest || !e.target.closest('.player')) holdUntil = Date.now()+5000; }, {passive:true}));
+
+// 読んでいる段落を明るくし、画面の上から3分の1に保ってゆっくり送る
+let lastIdx = -1;
+function tick(){
+  if (!au.paused && au.duration && paraEls.length) {
+    const pos = au.currentTime / au.duration * paraCum[paraCum.length-1];
+    let idx = 0; while (idx < paraEls.length-1 && paraCum[idx+1] <= pos) idx++;
+    if (idx !== lastIdx) {
+      if (paraEls[lastIdx]) paraEls[lastIdx].classList.remove('now');
+      paraEls[idx].classList.add('now'); lastIdx = idx;
+    }
+    if (Date.now() > holdUntil) {
+      const p = paraEls[idx];
+      const frac = (pos - paraCum[idx]) / (paraCum[idx+1]-paraCum[idx]);
+      const r = p.getBoundingClientRect();
+      const target = r.top + scrollY + r.height*frac - innerHeight/3;
+      const d = target - scrollY;
+      if (Math.abs(d) > 1) window.scrollTo(0, scrollY + d*0.04);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+au.addEventListener('emptied',()=>{ lastIdx=-1; });
+requestAnimationFrame(tick);
+
+// ☾ タイマー（押すたびに 15分→30分→60分→切）
+const steps=[0,15,30,60];
+$('#bTimer').onclick = e => {
+  timerMin = steps[(steps.indexOf(timerMin)+1)%steps.length];
+  clearInterval(timerId);
+  const b = e.currentTarget;
+  if (!timerMin){ b.textContent='☾ タイマー'; b.classList.remove('on'); return; }
+  timerEnd = Date.now()+timerMin*60000; b.classList.add('on');
+  const upd = () => {
+    const left = timerEnd - Date.now();
+    if (left <= 0){ clearInterval(timerId); fadeStop(); timerMin=0; b.textContent='☾ タイマー'; b.classList.remove('on'); return; }
+    b.textContent = '☾ ' + Math.ceil(left/60000) + '分';
+  };
+  upd(); timerId = setInterval(upd, 1000);
+};
+function fadeStop(){
+  const v0 = au.volume; let n = 0;
+  const f = setInterval(()=>{ n++; au.volume = Math.max(0, v0*(1-n/20)); if(n>=20){ clearInterval(f); au.pause(); au.volume=v0; } }, 150);
+}
+
+load(0,false);
+</script>
+</body>
+</html>
